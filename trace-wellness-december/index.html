@@ -651,7 +651,6 @@ input[type="range"]{accent-color:var(--tide);}
         <li><strong>Morning beats evening.</strong> Light before 10 a.m. does more for your circadian rhythm than the same light at 4 p.m. Even walking to your car the long way counts.</li>
         <li><strong>It does not have to be a walk.</strong> Eating lunch outside, on a bench, with your face actually toward the sky, counts.</li>
         <li><strong>Cloudy still counts.</strong> Outdoor light on an overcast December day is still many times brighter than the light inside your classroom.</li>
-        <li><strong>Duty coverage works.</strong> If you already have recess or arrival duty outside, that is not extra &mdash; it is today's ten minutes, already spent.</li>
       </ul>
     </div>
   </div>
@@ -713,6 +712,7 @@ input[type="range"]{accent-color:var(--tide);}
   </div>
   <div class="grid grid-5-4">
     <div class="card stack">
+      <p class="small"><strong>Not a screening, and not a diagnosis.</strong> Just a private way to notice a pattern. Nothing you tap leaves this device.</p>
       <ul class="refl" id="reflList"></ul>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
         <button class="btn" id="reflRead" type="button">What this might mean</button>
@@ -1094,11 +1094,11 @@ input[type="range"]{accent-color:var(--tide);}
     var n = reflChecked.filter(Boolean).length;
     var msg;
     if (n === 0) {
-      msg = "None of these rang true right now &mdash; that is a good sign, and worth checking back on this list again in January.";
+      msg = "None of these rang true right now \u2014 that is a good sign, and worth checking back on this list again in January.";
     } else if (n <= 2) {
       msg = "A couple of these are true this week. That can be ordinary short-day tiredness. The daylight walk in this issue and a stable sleep schedule are the two most evidence-backed places to start.";
     } else {
-      msg = "Several of these are true, and if they have held for more than two weeks, that is worth more than a light box. This is exactly what VEBA counseling exists for &mdash; not a crisis, just a pattern worth talking through with someone.";
+      msg = "Several of these are true, and if they have held for more than two weeks, that is worth more than a light box. This is exactly what VEBA counseling exists for \u2014 not a crisis, just a pattern worth talking through with someone.";
     }
     reflBody.textContent = msg;
     reflReadout.classList.add("show");
@@ -1146,9 +1146,11 @@ input[type="range"]{accent-color:var(--tide);}
     servingsOut.textContent = s;
     var scale = s / BASE_SERVINGS;
     ingList.innerHTML = INGREDIENTS.map(function(ing){
-      var amt = ing.unit.indexOf("can") === 0 ? ing.amt : ing.amt * scale;
+      var amt = ing.amt * scale;
+      /* cans come whole: round to the nearest can, never below one */
+      var cans = Math.max(1, Math.round(amt));
       var label = ing.unit.indexOf("can") === 0
-        ? (Math.round(amt * 10) / 10) + " " + ing.unit
+        ? cans + (cans === 1 ? " can" : " cans") + " (14.5oz)"
         : fmtAmt(amt) + (ing.unit ? " " + ing.unit : "");
       return '<li><b>' + label + '</b><span>' + esc(ing.name) + '</span></li>';
     }).join("");

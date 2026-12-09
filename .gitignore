@@ -8,7 +8,8 @@ trace-wellness-november/*
 !trace-wellness-november/index.html
 trace-wellness-december/*
 !trace-wellness-december/index.html
-trace-wellness-january/
+trace-wellness-january/*
+!trace-wellness-january/index.html
 trace-wellness-february/
 trace-wellness-march/
 trace-wellness-april/
@@ -18,6 +19,6 @@ artifact-preview.html
 trace-wellness-september/artifact-preview.html
 */teaser-email.html
 editme.md
-check.md
+check*.md
 
 party/
